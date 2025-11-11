@@ -1,3 +1,4 @@
+
 let menu = document.querySelector('#menu')
 
 menu.style.cssText = `
@@ -69,7 +70,7 @@ btn.addEventListener("click", function () {
 
     localStorage.setItem(`id`, id);
     localStorage.setItem(`username_${id}`, input.value);
-    localStorage.setItem(`isCompleted_${id}`, true);
+    localStorage.setItem(`isCompleted_${id}`, false);
 
     showTitle();
 });
@@ -124,6 +125,7 @@ function checkTask(li) {
 }
 
 showTitle();
+
 
 
 
