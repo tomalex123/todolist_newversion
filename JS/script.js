@@ -48,8 +48,7 @@ for (let i = 0; i < links.length; i++) {
 let pDemo = document.querySelector("#demo")
 let x = document.querySelector('#btn');
 x.addEventListener("click", (e)=>{
-    e.preventDefault()
-    x.innerHTML = Date();
+    e.preventDefault()    
     pDemo.innerHTML = Date()
 })
 
@@ -59,7 +58,7 @@ x.addEventListener("click", (e)=>{
 let input = document.querySelector("#input"); 
 let btn = document.querySelector(".addBtn");
 
-//Set new data to local storage
+//Set new data to local storage.
 
 btn.addEventListener("click", function () {    
     let id = 1;  
@@ -75,7 +74,7 @@ btn.addEventListener("click", function () {
     showTitle();
 });
 
-//Get data from local storage and write to ol list.
+//Get data from local storage and write to ol list. (showTitle)
 
 function showTitle() {
     ol.innerHTML = '';
@@ -90,7 +89,7 @@ function showTitle() {
         if (username) {
             ol.innerHTML += `
             <label for=""><li onclick='checkTask(this)'class='task'>
-            <span class='chbk'><input type="checkbox" name="check" id="box">
+            <span class='chbk'><input type="checkbox" name="check" class="box">
             </span>
             ${number++} .
             ${username}
@@ -111,10 +110,12 @@ function remove(id) {
 
 //   
 
+
 const li = document.querySelector(".task");
-const checkBox = document.querySelector("#box");
 
 function checkTask(li) {
+    const checkBox = li.querySelector(".box");
+
     li.classList.toggle('checked');
     
     if (li.classList.contains('checked')) {
